@@ -188,7 +188,7 @@ footer a { color: var(--red); }
   var NOW_OVERRIDE = qs.get("now");                       // honored by the server only on test pages
   var app = document.getElementById("app"), bar = document.getElementById("sendbar"), statusEl = document.getElementById("status");
   var sendBtn = document.getElementById("send"), foot = document.getElementById("foot");
-  var P, saved = null, savedAt = null, state, serverNow, loadedAt, view = "form", current = 0, sending = false, pendingSid = null;
+  var P, saved = null, savedAt = null, state, baseline, serverNow, loadedAt, view = "form", current = 0, sending = false, pendingSid = null;
 
   // ---------- helpers ----------
   function el(tag, attrs, kids) {
@@ -224,7 +224,7 @@ footer a { color: var(--red); }
   function sid() { var a = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
 
   function blankState() {
-    var st = {name: (P.greeting && P.greeting !== "there" && P.greeting.indexOf(" and ") < 0 && P.greeting.indexOf(",") < 0) ? P.greeting : "", note: "", stores: {}};
+    var st = {name: (P.stores.length < 2 && P.greeting && P.greeting !== "there" && P.greeting.indexOf(" and ") < 0 && P.greeting.indexOf(",") < 0) ? P.greeting : "", note: "", stores: {}};
     P.stores.forEach(function (s) {
       var o = {thu: null, thuNote: "", qty: {}, sample: null, extraDays: []};
       s.items.forEach(function (it) { o.qty[it.k] = {}; it.days.forEach(function (d) { o.qty[it.k][d] = it.standing[d] || 0; }); });
@@ -257,9 +257,23 @@ footer a { color: var(--red); }
       P = r.page; saved = r.saved; savedAt = r.saved_at; serverNow = new Date(r.now); loadedAt = Date.now();
       document.title = "Thanksgiving week · " + P.title;
       state = saved ? fromSaved(saved) : blankState();
+      baseline = saved ? fromSaved(saved) : blankState();
       var dr = readDraft();
       var restored = false;
-      if (dr && dr.state && dr.base === (savedAt || null) && dr.state.stores && Object.keys(dr.state.stores).length === P.stores.length) {
+      if (P.stores.length > 1 && dr && dr.state && dr.state.stores) {
+        // Multi-store: bring back each store this browser filled in, even if another store sent answers since.
+        var blank = blankState();
+        P.stores.forEach(function (s) {
+          var k = storeKey(s), d = dr.state.stores[k], had = state.stores[k], b0 = baseline;
+          if (!d || !d.qty) return;
+          if (!d.extraDays) d.extraDays = [];
+          s.items.forEach(function (it) { if (!d.qty[it.k]) d.qty[it.k] = {}; });
+          state.stores[k] = d;
+          baseline = blank; var filled = touched(s); baseline = b0;
+          if (filled && touched(s)) restored = true; else state.stores[k] = had;
+        });
+        if (restored) { if (dr.state.name && !state.name) state.name = dr.state.name; if (dr.state.note && !state.note) state.note = dr.state.note; }
+      } else if (dr && dr.state && dr.base === (savedAt || null) && dr.state.stores && Object.keys(dr.state.stores).length === P.stores.length) {
         state = dr.state; restored = true;
         P.stores.forEach(function (s) { if (!state.stores[storeKey(s)]) state = blankState(); });
       }
@@ -308,7 +322,7 @@ footer a { color: var(--red); }
     var hello = el("div", {class: "hello"}, [
       el("div", {class: "eyebrow", text: "Thanksgiving week · Nov 22 – 28"}),
       el("h1", {text: "Hi " + P.greeting + "."}),
-      el("p", {text: multi ? count + " per store for Thanksgiving week. A minute or two and you're done."
+      el("p", {text: multi ? count + " per store for Thanksgiving week. Each store can fill in its own tab and send it on its own."
                            : count + " for " + possessive(P.title) + " Thanksgiving week. About a minute and you're done."}),
       multi ? null : whereLine(P.stores[0], "addr")
     ]);
@@ -320,7 +334,7 @@ footer a { color: var(--red); }
       var nav = el("nav", {class: "stores", "aria-label": "Stores on this page"});
       P.stores.forEach(function (s, i) {
         nav.appendChild(el("button", {type: "button", "aria-current": i === current ? "true" : "false", "data-i": i,
-          onclick: function () { show(i, true); }}, [s.short || s.name, el("span", {class: "ok", "aria-hidden": "true", text: storeDone(s) ? "✓" : ""})]));
+          onclick: function () { show(i, true); }}, [s.short || s.name, el("span", {class: "ok", "aria-hidden": "true", text: tabMark(s) ? "✓" : ""})]));
       });
       app.appendChild(nav);
     }
@@ -369,6 +383,18 @@ footer a { color: var(--red); }
   }
   function joinList(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   function storeDone(s) { return !s.thursday || !!state.stores[storeKey(s)].thu; }
+  // Multi-store pages (Kimberton 11/19): each store's manager sends just their own tab. A store is "touched" when it
+  // differs from what we already have for it (their saved answer, else the standing order); only touched stores go out.
+  function touched(s) {
+    var o = state.stores[storeKey(s)], b = baseline.stores[storeKey(s)];
+    if ((o.thu || null) !== (b.thu || null) || (o.thuNote || "").trim() !== (b.thuNote || "").trim() || (o.sample || null) !== (b.sample || null)) return true;
+    return s.items.some(function (it) { return it.days.some(function (d) {
+      var x = (o.qty[it.k] || {})[d], y = (b.qty[it.k] || {})[d];
+      return (x == null ? (it.standing[d] || 0) : x) !== (y == null ? (it.standing[d] || 0) : y);
+    }); });
+  }
+  function answered(s) { return !!(saved && saved.stores && saved.stores[storeKey(s)]); }
+  function tabMark(s) { return touched(s) ? storeDone(s) : answered(s); }
   function show(i, scroll) {
     current = i;
     document.querySelectorAll("[data-store]").forEach(function (x) { x.hidden = Number(x.getAttribute("data-store")) !== i; });
@@ -378,7 +404,7 @@ footer a { color: var(--red); }
   }
   function refreshTabs() {
     document.querySelectorAll("nav.stores button").forEach(function (b) {
-      var s = P.stores[Number(b.getAttribute("data-i"))]; b.querySelector(".ok").textContent = storeDone(s) ? "✓" : "";
+      var s = P.stores[Number(b.getAttribute("data-i"))]; b.querySelector(".ok").textContent = tabMark(s) ? "✓" : "";
     });
   }
 
@@ -434,7 +460,7 @@ footer a { color: var(--red); }
     var note = el("textarea", {id: nid, class: "thunote", maxlength: "500", rows: "2",
       placeholder: s.pickup ? "Like: we'll grab it Wednesday afternoon" : "Like: just the baguettes on Wednesday, skip the rest"});
     note.value = o.thuNote || "";
-    note.addEventListener("input", function () { o.thuNote = note.value; saveDraft(); });
+    note.addEventListener("input", function () { o.thuNote = note.value; saveDraft(); refreshTabs(); updateStatus(); });
     card.appendChild(el("div", {class: "thunote-wrap"}, [el("label", {class: "field", for: nid}, ["Anything we should know? ", el("span", {class: "opt-tag", text: "Optional"})]), note]));
     return card;
   }
@@ -485,7 +511,7 @@ footer a { color: var(--red); }
             o.qty[it.k][day.d] = q;
             inp.classList.toggle("changed", q !== base);
             was.textContent = q !== base && base ? "was " + base : "";
-            updateTotal(s); saveDraft(); updateStatus();
+            updateTotal(s); saveDraft(); refreshTabs(); updateStatus();
           });
           var was = el("span", {class: "was", "aria-hidden": "true", text: v !== base && base ? "was " + base : ""});
           td.appendChild(inp); td.appendChild(was);
@@ -567,7 +593,7 @@ footer a { color: var(--red); }
         o.sample = o.sample === op.k ? null : op.k;
         chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
         if (o.sample) b.setAttribute("aria-pressed", "true");
-        saveDraft(); updateStatus();
+        saveDraft(); refreshTabs(); updateStatus();
       });
       chips.appendChild(b);
     });
@@ -603,6 +629,13 @@ footer a { color: var(--red); }
     if (view !== "form") return;
     statusEl.classList.toggle("err", !!isErr);
     if (msg) { statusEl.textContent = msg; return; }
+    if (P.stores.length > 1) {
+      var mine = P.stores.filter(touched), miss = mine.filter(function (s) { return !storeDone(s); });
+      if (!mine.length) statusEl.textContent = "Pick your store's tab and fill it in. You can send just your store.";
+      else if (miss.length) statusEl.textContent = "Still to answer: Thursday for " + joinList(miss.map(function (s) { return s.short || s.name; }));
+      else statusEl.textContent = "Ready to send " + joinList(mine.map(function (s) { return s.short || s.name; })) + ".";
+      return;
+    }
     var missing = P.stores.filter(function (s) { return !storeDone(s); });
     if (missing.length) statusEl.textContent = (P.stores.length > 1 ? "Still to answer: Thursday for " + joinList(missing.map(function (s) { return s.short || s.name; })) : "Still to answer: where your Thursday order goes");
     else statusEl.textContent = changeCount() ? "Ready to send." : "Nothing changed yet. Sending now tells us you're all set.";
@@ -612,6 +645,7 @@ footer a { color: var(--red); }
   function payload() {
     var out = {t: TOKEN, sid: pendingSid, name: state.name || "", note: state.note || "", stores: {}};
     P.stores.forEach(function (s) {
+      if (P.stores.length > 1 && !touched(s)) return;
       var o = state.stores[storeKey(s)], q = {};
       s.items.forEach(function (it) { q[it.k] = {}; it.days.forEach(function (d) { q[it.k][d] = itemQty(s, it, d); }); });
       out.stores[storeKey(s)] = {thu: o.thu, thuNote: (o.thuNote || "").trim(), qty: q, sample: o.sample};
@@ -620,7 +654,12 @@ footer a { color: var(--red); }
   }
   sendBtn.addEventListener("click", function () {
     if (sending) return;
-    var missing = P.stores.filter(function (s) { return !storeDone(s); });
+    var multiSend = P.stores.length > 1, mine = multiSend ? P.stores.filter(touched) : P.stores;
+    if (multiSend && !mine.length) {
+      updateStatus(savedAt ? "Nothing changed since we got your answers. Change a number or pick a day, then send." : "Fill in your store's tab first, then send.", true);
+      return;
+    }
+    var missing = mine.filter(function (s) { return !storeDone(s); });
     if (missing.length) {
       var i = P.stores.indexOf(missing[0]);
       if (P.stores.length > 1) show(i, false);
@@ -644,7 +683,7 @@ footer a { color: var(--red); }
           return;
         }
         pendingSid = null; saved = r.saved; savedAt = r.saved_at; dropDraft();
-        state = fromSaved(saved);
+        state = fromSaved(saved); baseline = fromSaved(saved);
         view = "done"; render(); window.scrollTo({top: 0, behavior: "smooth"});
       })
       .catch(function () {
@@ -677,18 +716,21 @@ footer a { color: var(--red); }
   }
   function recap(a) {
     var box = el("section", {class: "card recap"});
-    P.stores.forEach(function (s, i) {
+    var shown = P.stores.length > 1 ? P.stores.filter(function (s) { return (a.stores || {})[storeKey(s)]; }) : P.stores;
+    shown.forEach(function (s, i) {
       if (P.stores.length > 1) box.appendChild(el("h3", {text: s.name, style: i ? "margin-top:18px" : ""}));
       var dl = el("dl");
       lines(s, a).forEach(function (l) { dl.appendChild(el("dt", {text: l[0]})); dl.appendChild(el("dd", {text: l[1]})); });
       box.appendChild(dl);
     });
     if (a.note) box.appendChild(el("p", {class: "note", text: "Your note: " + a.note}));
+    var notYet = P.stores.length > 1 ? P.stores.filter(function (s) { return shown.indexOf(s) < 0; }) : [];
+    if (notYet.length) box.appendChild(el("p", {class: "note", text: "Not sent yet: " + joinList(notYet.map(function (s) { return s.short || s.name; })) + ". Each store can use this same link."}));
     return box;
   }
   function renderDone() {
     bar.hidden = true;
-    var who = (state.name || "").trim().split(/\s+/)[0] || (P.greeting !== "there" && P.greeting.indexOf(" and ") < 0 ? P.greeting : "");
+    var who = (state.name || "").trim().split(/\s+/)[0] || (P.stores.length < 2 && P.greeting !== "there" && P.greeting.indexOf(" and ") < 0 ? P.greeting : "");
     app.appendChild(el("div", {class: "done"}, [
       el("div", {class: "check", "aria-hidden": "true", html: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}),
       el("h2", {text: "Got it" + (who ? ", " + who : "") + "."}),
