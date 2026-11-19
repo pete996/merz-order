@@ -344,7 +344,8 @@ footer a { color: var(--red); }
   }
   function renderWhen() {                                // the deadline + a two-week calendar, same as the PDF in the email
     var run = P.stores.some(function (s) { return s.thursday && s.thursday.options.some(function (o) { return o.k === "thu"; }); });
-    var cells = [[15, "", ""], [16, "", ""], [17, "mark", "Rolls due"], [18, "", ""], [19, "", "Rolls start"], [20, "dl", "Order deadline"], [21, "", ""],
+    var rollsWithAll = P.deadlines.rolls === P.deadlines.all;   // 11/19 Kimberton: rolls reopened, due with everything else
+    var cells = [[15, "", ""], [16, "", ""], rollsWithAll ? [17, "", ""] : [17, "mark", "Rolls due"], [18, "", ""], [19, "", "Rolls start"], [20, "dl", "Order deadline"], [21, "", ""],
                  [22, "wk", ""], [23, "wk", ""], [24, "wk", ""], [25, "wk", ""], [26, "tg", run ? "Morning run" : "No deliveries"], [27, "wk", ""], [28, "", ""]];
     var t = el("table", {class: "mini", "aria-label": "Thanksgiving calendar, November 15 to 28"});
     t.appendChild(el("tr", {}, ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(function (d) { return el("th", {text: d}); })));
@@ -355,7 +356,7 @@ footer a { color: var(--red); }
       el("p", {class: "big", text: "Order by " + fmtDeadline(P.deadlines.all)}),
       el("p", {class: "for", text: "for every delivery Sun 11/22 to Fri 11/27 (shaded)"}),
       renderEarly(),
-      closedRolls() ? null : el("p", {class: "rolls"}, ["Holiday rolls by ", el("b", {text: fmtDeadline(P.deadlines.rolls)})]),
+      closedRolls() ? null : el("p", {class: "rolls"}, rollsWithAll ? ["Holiday rolls are open until the same deadline"] : ["Holiday rolls by ", el("b", {text: fmtDeadline(P.deadlines.rolls)})]),
       t,
       el("a", {class: "pdf", href: run ? "calendar-run.pdf" : "calendar-regular.pdf", target: "_blank", rel: "noopener", text: "Print the calendar (PDF)"})
     ]);
