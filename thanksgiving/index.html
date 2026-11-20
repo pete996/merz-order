@@ -372,8 +372,8 @@ footer a { color: var(--red); }
     });
     var anyThu = P.stores.some(function (s) { return !!s.thursday; });
     var main = last
-      ? "Your " + lab(last) + " " + (pick ? "pickup" : "order") + " would normally close " + lab(last, 2) + ". This week, every order and change is due Fri 11/20 at 1 PM."
-      : "Normally you can order until 1 PM two days before delivery. This week, every order and change for Sun 11/22 to Fri 11/27 is due Fri 11/20 at 1 PM.";
+      ? "Your " + lab(last) + " " + (pick ? "pickup" : "order") + " would normally close " + lab(last, 2) + ". This week, every order and change is due " + fmtDeadline(P.deadlines.all) + "."
+      : "Normally you can order until 1 PM two days before delivery. This week, every order and change for Sun 11/22 to Fri 11/27 is due " + fmtDeadline(P.deadlines.all) + ".";
     var so = anyThu ? "Standing orders still come as usual, except Thursday's (see below)." : "Standing orders still come as usual.";
     return el("p", {class: "early"}, [el("b", {class: "h", text: "Earlier than usual"}), main, el("span", {class: "so", text: so})]);
   }
