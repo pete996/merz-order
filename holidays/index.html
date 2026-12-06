@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#981F1F">
+<title>Holiday deliveries · Merzbacher's</title>
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sanchez&display=swap">
+<style>
+:root {
+  --cream: #F8EFE8; --paper: #FFFCF9; --red: #981F1F; --red-dark: #7A1818; --ink: #2A1B18; --muted: #77615B;
+  --line: #E9D9CE; --gold: #DB9E52; --gold-soft: #FCEBD2; --green: #2E6B4A; --green-soft: #E3F0E8; --shade: #F3E6DC;
+  --display: "Sanchez", Georgia, "Times New Roman", serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 140px max(16px, env(safe-area-inset-left)); }
+header.top { text-align: center; padding: 28px 0 8px; }
+header.top img { width: min(260px, 70vw); height: auto; display: block; margin: 0 auto; }
+.eyebrow { font-family: var(--body); font-weight: 600; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+.hello { text-align: center; padding: 14px 4px 6px; }
+.hello h1 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 7vw, 34px); line-height: 1.15; margin: 8px 0 10px; text-wrap: balance; }
+.hello p { margin: 0 auto; max-width: 30em; color: var(--muted); text-wrap: pretty; }
+.when { margin: 18px 0 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px 12px; }
+.when .big { font-family: var(--display); font-size: clamp(21px, 6vw, 26px); line-height: 1.15; color: var(--red); margin: 0; text-align: center; }
+.when .for { margin: 4px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.when .early { margin: 12px 0 10px; padding: 10px 12px; border-left: 4px solid var(--red); background: rgba(152, 31, 31, .06); border-radius: 6px; font-size: 15px; line-height: 1.4; }
+.when .early b.h { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
+.when .early span.so { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+.when .rolls { margin: 2px 0 0; text-align: center; font-size: 14px; color: var(--ink); }
+.when .rolls b { color: var(--red); font-weight: 600; }
+table.mini { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 14px 0 0; }
+table.mini th { font: 600 11px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 4px; text-align: center; }
+table.mini td { border: 1px solid var(--line); height: 58px; vertical-align: top; padding: 4px 3px; text-align: center; background: #fff; }
+table.mini td .n { display: block; font: 600 15px/1.1 var(--body); color: var(--ink); }
+table.mini td .t { display: block; font-size: 10.5px; line-height: 1.15; margin-top: 3px; color: var(--ink); }
+table.mini td.wk { background: var(--gold-soft); }
+table.mini td.mark { box-shadow: inset 0 0 0 2px var(--red); }
+table.mini td.mark .t { color: var(--red); font-weight: 600; }
+table.mini td.dl { background: var(--red); border-color: var(--red); }
+table.mini td.dl .n, table.mini td.dl .t { color: #fff; font-weight: 600; }
+table.mini td.tg { background: #E7E1DC; }
+.when .pdf { display: block; text-align: center; margin: 12px 0 0; font-size: 14px; color: var(--red); text-underline-offset: 3px; }
+@media (min-width: 560px) { table.mini td { height: 64px; padding: 6px 5px; } table.mini td .t { font-size: 12px; } table.mini td .n { font-size: 16px; } }
+.banner { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 14px; }
+.banner.warn { background: var(--gold-soft); color: #7A4B0E; }
+nav.stores { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; margin: 10px 0 0;
+  background: var(--cream); scrollbar-width: none; }
+nav.stores::-webkit-scrollbar { display: none; }
+nav.stores button { flex: 0 0 auto; font: 500 14px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+nav.stores button[aria-current="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+nav.stores button .ok { color: var(--green); margin-left: 6px; }
+nav.stores button[aria-current="true"] .ok { color: #fff; }
+.store-name { font-family: var(--display); font-size: 22px; margin: 18px 2px 4px; }
+.store-addr { color: var(--muted); font-size: 14px; margin: -2px 2px 4px; }
+.hello p.addr { margin-top: 6px; font-size: 14px; }
+section.card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; margin: 14px 0; }
+section.card.attn { border-color: var(--red); box-shadow: 0 0 0 3px rgba(152, 31, 31, .12); }
+.step { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
+.step .n { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font: 600 14px/26px var(--body); text-align: center; transform: translateY(-2px); }
+.step h2 { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0; }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+.sub.strong { color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+.sub + .sub:not(.strong) { margin-top: -8px; }
+.sub.strong + .sub { margin-top: 0; }
+.usual { margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; background: var(--shade); font-size: 15px; }
+.usual b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 600; margin: 0 0 8px; padding: 0; }
+.opts { display: grid; gap: 8px; }
+.opt { position: relative; display: flex; gap: 12px; align-items: center; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+  background: #fff; cursor: pointer; transition: border-color .15s, background .15s; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .dot { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C9B3A8; display: grid; place-items: center; }
+.opt .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: transparent; }
+.opt .t { display: block; font-weight: 500; }
+.opt .s { display: block; font-size: 13px; color: var(--muted); }
+.opt:has(input:checked) { border-color: var(--red); background: #FFF7F4; }
+.opt:has(input:checked) .dot { border-color: var(--red); }
+.opt:has(input:checked) .dot::after { background: var(--red); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.opt.locked { cursor: default; opacity: .55; }
+.grid-wrap { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+table.grid { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-variant-numeric: tabular-nums; }
+table.grid th { font-weight: 600; font-size: 13px; line-height: 1.25; color: var(--ink); text-align: center; vertical-align: bottom; padding: 0 2px 4px; }
+table.grid th small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+table.grid th.day, table.grid td.day { text-align: left; white-space: nowrap; }
+table.grid td { text-align: center; padding: 0 2px; }
+table.grid td.day { font-weight: 500; font-size: 15px; padding-right: 6px; }
+table.grid td.day small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.qty { width: 100%; max-width: 76px; min-width: 52px; height: 46px; font: 500 18px var(--body); text-align: center; color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 4px; -moz-appearance: textfield; }
+.qty:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(152, 31, 31, .15); }
+.qty.changed { background: var(--gold-soft); border-color: var(--gold); }
+.qty:disabled { background: var(--shade); color: var(--muted); }
+.qty::placeholder { color: #CDBAB0; }
+.na { display: inline-block; width: 100%; max-width: 76px; height: 46px; line-height: 46px; color: #C9B3A8; }
+.was { display: block; font-size: 11px; color: var(--muted); height: 14px; line-height: 14px; }
+.addday { margin: 8px 0 0; }
+.linkbtn { font: 500 14px var(--body); color: var(--red); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.dayadd { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 15px var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; min-height: 44px; }
+.chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.chip:disabled { opacity: .45; cursor: default; }
+.chip:focus-visible, .linkbtn:focus-visible, nav.stores button:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.total { margin: 12px 0 0; padding: 10px 12px; background: var(--shade); border-radius: 10px; font-size: 14px; }
+.total[hidden] { display: none; }
+.lastyear { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.lastyear b { color: var(--ink); font-weight: 600; }
+.note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+label.field { display: block; font-weight: 600; margin: 0 0 6px; }
+textarea, input.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+textarea { min-height: 84px; resize: vertical; }
+textarea:focus, input.text:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(152, 31, 31, .15); }
+.row2 { display: grid; gap: 14px; }
+.thunote-wrap { margin-top: 16px; }
+.thunote-wrap textarea { min-height: 64px; }
+.opt-tag { font-weight: 400; font-size: 13px; color: var(--muted); }
+.next { display: flex; justify-content: flex-end; margin: 4px 0 0; }
+.btn { font: 600 16px var(--body); border: 0; border-radius: 12px; padding: 14px 20px; cursor: pointer; min-height: 50px; }
+.btn.primary { background: var(--red); color: #fff; width: 100%; }
+.btn.primary:hover { background: var(--red-dark); }
+.btn.primary:disabled { opacity: .7; cursor: progress; }
+.btn.ghost { background: var(--paper); color: var(--red); border: 1.5px solid var(--line); }
+.sendbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--cream); box-shadow: 0 -6px 16px rgba(42, 27, 24, .06);
+  border-top: 1px solid var(--line); padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.sendbar .in { max-width: 640px; margin: 0 auto; display: grid; gap: 6px; }
+.sendbar .status { font-size: 13px; color: var(--muted); text-align: center; min-height: 18px; }
+.sendbar .status.err { color: var(--red); font-weight: 500; }
+.done { text-align: center; padding: 22px 4px 4px; }
+.done .check { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; margin: 0 auto 10px; }
+.done h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 6px 0; }
+.recap { text-align: left; }
+.recap h3 { font-family: var(--display); font-weight: 400; font-size: 19px; margin: 0 0 8px; }
+.recap dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 15px; }
+.recap dt { color: var(--muted); }
+.recap dd { margin: 0; white-space: pre-line; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 26px 0 0; }
+footer img { width: 64px; opacity: .9; }
+footer a { color: var(--red); }
+.skeleton { padding: 40px 0; text-align: center; color: var(--muted); }
+.spin { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--red); border-radius: 50%; margin: 0 auto 12px; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+@media (min-width: 560px) {
+  .wrap { padding-bottom: 150px; }
+  section.card { padding: 22px 22px; }
+  .row2 { grid-template-columns: 1fr 1fr; }
+  .opts.two { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* holiday page: items down the side, days across */
+.weektabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+.weektabs button { font: 600 15px var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 8px; cursor: pointer; min-height: 48px; }
+.weektabs button small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.weektabs button[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.weektabs button[aria-selected="true"] small { color: #fff; opacity: .85; }
+.weektabs button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+table.grid.items { width: auto; min-width: 100%; }
+table.grid.items th.item, table.grid.items td.item { position: sticky; left: 0; z-index: 2; background: var(--paper); text-align: left; min-width: 118px; max-width: 150px;
+  font-size: 14px; font-weight: 500; line-height: 1.2; padding: 0 8px 0 0; white-space: normal; }
+table.grid.items td.item small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); }
+table.grid.items th { min-width: 58px; }
+table.grid.items th.xmas, table.grid.items th.off { color: #B9A398; }
+table.grid.items th.xmas small { color: var(--red); }
+table.grid.items .qty { min-width: 50px; max-width: 64px; height: 44px; font-size: 17px; }
+table.grid.items td { vertical-align: top; }
+table.grid.items td.item { vertical-align: middle; }
+.lockline { margin: 0 0 8px; }
+select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 48px; }
+.ovlist { display: grid; gap: 8px; }
+.ovrow { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+.ovrow.ok { border-color: #BFD9CA; background: #F6FBF8; }
+.ovname a { font-weight: 600; color: var(--red); text-underline-offset: 3px; }
+.ovname small, .ovstat small { display: block; color: var(--muted); font-size: 12.5px; }
+.ovstat { text-align: right; flex: 0 0 auto; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; border-radius: 999px; padding: 3px 10px; }
+.pill.yes { background: var(--green-soft); color: var(--green); }
+.pill.no { background: var(--gold-soft); color: #7A4B0E; }
+.done p { color: var(--muted); margin: 4px 0 0; }
+.done .check span { font-size: 34px; line-height: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><img src="logo.png" alt="Merzbacher's of Germantown" width="720" height="302"></header>
+  <main id="app" aria-live="polite">
+    <div class="skeleton" id="loading"><div class="spin" aria-hidden="true"></div>Getting your holiday weeks ready…</div>
+  </main>
+  <footer id="foot" hidden></footer>
+</div>
+<div class="sendbar" id="sendbar" hidden>
+  <div class="in">
+    <button class="btn primary" id="send" type="button">Send to Merzbacher's</button>
+    <div class="status" id="status" role="status"></div>
+  </div>
+</div>
+<script>
+"use strict";
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbyemnskCnyNZma9ESl0TAKC5is9JQn6qtRDsOOBve_Yi9_xRYQg5vJN833_Y9oUF6ySgA/exec";
+  var qs = new URLSearchParams(location.search);
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (LOCAL && qs.get("api")) API = qs.get("api");
+  var TOKEN = (qs.get("t") || "").trim();
+  var NOW_OVERRIDE = qs.get("now");                       // honored by the server only on test pages
+  var app = document.getElementById("app"), bar = document.getElementById("sendbar"), statusEl = document.getElementById("status");
+  var sendBtn = document.getElementById("send"), foot = document.getElementById("foot");
+  var P, saved = null, savedAt = null, S, serverNow, loadedAt, sending = false, pendingSid = null, week = 1, receipt = null;
+  // S = {name, note, fri, ny, closed:{d:true}, manual:{id:{d:n}}, added:[id]}   manual = numbers the person typed themselves
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") e.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] === true) e.setAttribute(k, "");
+      else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function now() { return new Date(serverNow.getTime() + (Date.now() - loadedAt)); }
+  function fmtWhen(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString("en-US", {weekday: "short", month: "numeric", day: "numeric", timeZone: "America/New_York"}).replace(",", "") +
+      ", " + d.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit", timeZone: "America/New_York"}).replace(":00", "");
+  }
+  function phone() { return (P && P.contact && P.contact.phone) || "215-298-9141"; }
+  function lsKey() { return "merz-holidays-" + TOKEN; }
+  function saveDraft() { try { localStorage.setItem(lsKey(), JSON.stringify({base: savedAt || null, S: S, at: Date.now()})); } catch (e) {} }
+  function readDraft() { try { return JSON.parse(localStorage.getItem(lsKey()) || "null"); } catch (e) { return null; } }
+  function dropDraft() { try { localStorage.removeItem(lsKey()); } catch (e) {} }
+  function newSid() { var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function num(n) { return String(n); }
+
+  // ---------- the page's arithmetic ----------
+  var DAY = {};                                            // d -> day record
+  var NYD = "2027-01-01";
+  function dayOpen(d) { return now() < new Date(DAY[d].cutoff); }
+  function itemDays(it) {
+    if (!it._days) it._days = P.days.filter(function (x) { return x.deliver && x.holiday !== "closed" && (it.mask || "1111111").charAt(x.dow) === "1"; }).map(function (x) { return x.d; });
+    return it._days;
+  }
+  function rows() {
+    var extra = (P.more || []).filter(function (m) { return S.added.indexOf(m.id) >= 0; });
+    return P.items.concat(extra);
+  }
+  function opt(block, k) { return block ? block.options.filter(function (o) { return o.k === k; })[0] : null; }
+  /** What a cell holds before the person types in it: the standing order, plus a Friday order they moved onto that day. */
+  function dflt(it, d) {
+    var n = (it.standing && it.standing[d]) || 0;
+    var f = opt(P.friday, S.fri);
+    if (f && f.date === d && it.fri) n += it.fri;
+    if (P.ny && S.ny && S.ny !== "open") {
+      var y = opt(P.ny, S.ny), onNY = (it.standing && it.standing[NYD]) || 0;
+      if (d === NYD) n = 0;
+      else if (y && y.date === d) n += onNY;
+    }
+    return n;
+  }
+  function val(it, d) {
+    if (S.closed[d]) return 0;
+    var m = S.manual[it.id];
+    return m && m[d] != null ? m[d] : dflt(it, d);
+  }
+  function was(it, d) { return (it.standing && it.standing[d]) || 0; }
+  function shortName(n) { return n.split(" [")[0]; }
+  function variant(n) { var m = /\[([^\]]*)\]/.exec(n); return m ? m[1] : ""; }
+  /** Lines of a moved Friday order that can't ride on the new day (not baked that day). */
+  function leftOff(block, key, fridayQty) {
+    var o = opt(block, key);
+    if (!o || !o.date || o.k === "open") return [];
+    return P.items.filter(function (it) { return fridayQty(it) > 0 && itemDays(it).indexOf(o.date) < 0; })
+      .map(function (it) { return num(fridayQty(it)) + " " + shortName(it.name); });
+  }
+  function clearManual(dates) {
+    for (var id in S.manual) dates.forEach(function (d) { if (d) delete S.manual[id][d]; });
+  }
+
+  function blank() {
+    var g = P.greeting || "";
+    return {name: (g && g !== "there" && g.indexOf(" and ") < 0 && g.indexOf(",") < 0) ? g : "", note: "", fri: null, ny: null, closed: {}, manual: {}, added: []};
+  }
+  function fromSaved(a) {
+    var st = blank();
+    st.name = a.name || st.name; st.note = a.note || ""; st.fri = a.fri || null; st.ny = a.ny || null;
+    (a.closed || []).forEach(function (d) { st.closed[d] = true; });
+    (P.more || []).forEach(function (m) { if (a.qty && a.qty[String(m.id)]) st.added.push(m.id); });
+    var keep = S; S = st;                                  // dflt() and rows() read S
+    rows().forEach(function (it) {
+      var q = (a.qty || {})[String(it.id)] || {};
+      itemDays(it).forEach(function (d) {
+        if (q[d] != null && !st.closed[d] && Number(q[d]) !== dflt(it, d)) { (st.manual[it.id] = st.manual[it.id] || {})[d] = Number(q[d]); }
+      });
+    });
+    S = keep;
+    return st;
+  }
+
+  // ---------- load ----------
+  function load() {
+    if (!/^[A-Za-z0-9]{10,32}$/.test(TOKEN)) return fatal("This link isn't complete.", "Open the link from Matt's email again, or just reply to the email.");
+    var url = API + "?t=" + encodeURIComponent(TOKEN) + (NOW_OVERRIDE ? "&now=" + encodeURIComponent(NOW_OVERRIDE) : "");
+    fetchJSON(url, {method: "GET"}, 25000).then(function (r) {
+      if (!r.ok) return fatal(r.code === "bad_link" ? "This link isn't working." : "We couldn't open your page.",
+        r.code === "bad_link" ? "Reply to Matt's email instead, or call " + phone() + "." : "Please try again in a minute.", r.code !== "bad_link");
+      P = r.page; serverNow = new Date(r.now); loadedAt = Date.now();
+      renderFoot();
+      if (P.kind === "overview") { document.title = "Holiday deliveries · " + P.title; return renderOverview(r.stores); }
+      saved = r.saved; savedAt = r.saved_at;
+      document.title = "Holiday deliveries · " + P.title;
+      P.days.forEach(function (x) { DAY[x.d] = x; });
+      S = blank();
+      var restored = false;
+      if (saved) S = fromSaved(saved);
+      var dr = readDraft();
+      if (dr && dr.S && dr.base === (savedAt || null) && dr.S.manual && dr.S.closed && dr.S.added) { S = dr.S; restored = true; }
+      if (!P.days.some(function (x) { return x.deliver && x.holiday !== "closed" && dayOpen(x.d); })) return renderClosed();
+      if (!P.days.some(function (x) { return x.week === 1 && x.deliver && dayOpen(x.d); })) week = 2;
+      render(restored);
+    }).catch(function (e) {
+      if (window.console) console.error(e);
+      fatal("We couldn't reach Merzbacher's.", "Check your connection and try again.", true);
+    });
+  }
+  function fetchJSON(url, o, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+    if (ctl) o.signal = ctl.signal;
+    o.redirect = "follow"; o.credentials = "omit"; o.cache = "no-store";
+    return fetch(url, o).then(function (res) { clearTimeout(timer); if (!res.ok) throw new Error("http " + res.status); return res.json(); },
+      function (e) { clearTimeout(timer); throw e; });
+  }
+  function fatal(title, msg, retry) {
+    bar.hidden = true; app.innerHTML = "";
+    app.appendChild(el("div", {class: "hello"}, [el("h1", {text: title}), el("p", {text: msg}),
+      retry ? el("p", {}, [el("button", {class: "btn ghost", type: "button", text: "Try again", onclick: function () { location.reload(); }})]) : null]));
+  }
+  function renderFoot() {
+    foot.hidden = false; foot.innerHTML = "";
+    foot.appendChild(el("p", {}, ["Questions? Call or text " + ((P.contact && P.contact.name) || "Matt") + " at ",
+      el("a", {href: "tel:" + phone().replace(/\D/g, ""), text: phone()}), " or email ",
+      el("a", {href: "mailto:" + P.contact.email, text: P.contact.email}), "."]));
+  }
+
+  // ---------- overview (someone who looks after several stores) ----------
+  function renderOverview(stores) {
+    bar.hidden = true; app.innerHTML = "";
+    var n = stores.filter(function (s) { return s.answered; }).length;
+    app.appendChild(el("div", {class: "hello"}, [el("div", {class: "eyebrow", text: "Christmas & New Year's"}),
+      el("h1", {text: P.title}),
+      el("p", {text: "Each store has its own page. Open a store to answer for it, or send that store's link to whoever orders there. Each store's answer is saved by itself."})]));
+    app.appendChild(whenBox());
+    var card = el("section", {class: "card"}, [el("div", {class: "step"}, [el("h2", {id: "ovcount", text: n + " of " + stores.length + " stores have answered"})])]);
+    var list = el("div", {class: "ovlist"});
+    stores.forEach(function (s) {
+      var tail = (LOCAL && qs.get("api") ? "&api=" + encodeURIComponent(qs.get("api")) : "") + (NOW_OVERRIDE ? "&now=" + encodeURIComponent(NOW_OVERRIDE) : "");
+      var href = location.pathname + "?t=" + encodeURIComponent(s.token) + tail;
+      var full = location.origin + location.pathname + "?t=" + encodeURIComponent(s.token);
+      var copy = el("button", {class: "linkbtn", type: "button", text: "Copy link"});
+      copy.addEventListener("click", function () {
+        var ok = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy link"; }, 1800); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(ok, function () { window.prompt("Copy this link", full); });
+        else window.prompt("Copy this link", full);
+      });
+      list.appendChild(el("div", {class: "ovrow" + (s.answered ? " ok" : ""), "data-token": s.token}, [
+        el("div", {class: "ovname"}, [el("a", {href: href, text: s.name}), s.addr ? el("small", {text: s.addr}) : null]),
+        el("div", {class: "ovstat"}, [el("span", {class: "pill " + (s.answered ? "yes" : "no"), text: s.answered ? "Answered" : "Not yet"}),
+          s.answered ? el("small", {text: s.answered + (s.by ? " by " + s.by : "")}) : null, copy])]));
+    });
+    card.appendChild(list);
+    app.appendChild(card);
+    app.appendChild(el("p", {class: "note", text: "This page updates each time you open it."}));
+  }
+
+  // ---------- store page ----------
+  function whenBox() {
+    var box = el("div", {class: "when"});
+    box.appendChild(el("p", {class: "big", text: "Order by " + fmtWhen(P.lock)}));
+    box.appendChild(el("p", {class: "for", text: "for every delivery Sun 12/20 through Sat 12/26"}));
+    box.appendChild(el("div", {class: "early"}, [el("b", {class: "h", text: "No deliveries Christmas Day"}),
+      "We're closed Fri 12/25. A Friday order is skipped unless you tell us where to move it.",
+      el("span", {class: "so", text: "New Year's week runs as usual, Fri 1/1 included. You can change those days here until noon two days before each delivery."})]));
+    return box;
+  }
+  function render(restored) {
+    app.innerHTML = ""; bar.hidden = false;
+    app.appendChild(el("div", {class: "hello"}, [el("div", {class: "eyebrow", text: "Christmas & New Year's"}),
+      el("h1", {text: P.name}), P.addr ? el("p", {class: "addr", text: P.addr}) : null,
+      el("p", {text: "Hi " + (P.greeting || "there") + ". Tell us what you need for the two holiday weeks. It takes a minute."})]));
+    app.appendChild(whenBox());
+    if (savedAt) app.appendChild(el("div", {class: "banner", id: "savedbanner", text: "We have your answer from " + savedAt + ". Change anything below and send again."}));
+    if (restored) app.appendChild(el("div", {class: "banner warn", id: "draftbanner", text: "We kept what you typed last time. It has NOT been sent yet."}));
+    var n = 0;
+    if (P.friday) app.appendChild(choiceCard("fri", ++n, "Your Friday 12/25 order", "We don't deliver on Christmas Day. What should we do with it?", P.friday,
+      function (it) { return it.fri || 0; }));
+    if (P.ny) app.appendChild(choiceCard("ny", ++n, "Friday 1/1, New Year's Day", "We're delivering as usual. Will you be open to take it?", P.ny,
+      function (it) { return (it.standing && it.standing[NYD]) || 0; }));
+    app.appendChild(closedCard(++n));
+    app.appendChild(gridCard(++n));
+    app.appendChild(nameCard(++n));
+    setStatus("", false);
+  }
+  function stepHead(n, title) { return el("div", {class: "step"}, [el("span", {class: "n", text: String(n)}), el("h2", {text: title})]); }
+
+  function choiceCard(key, n, title, sub, block, fridayQty) {
+    var locked = now() >= new Date(block.cutoff);
+    var card = el("section", {class: "card", id: "card-" + key}, [stepHead(n, title), el("p", {class: "sub", text: sub})]);
+    card.appendChild(el("div", {class: "usual"}, [el("b", {text: "That order today"}), block.usual]));
+    var opts = el("div", {class: "opts"}), note = el("p", {class: "note", id: "left-" + key});
+    function showLeft() {
+      var left = leftOff(block, S[key], fridayQty), o = opt(block, S[key]);
+      note.textContent = left.length ? "Not baked for " + DAY[o.date].label + ", so left off: " + left.join(", ") + ". Add it to another day below if you want it." : "";
+      note.hidden = !left.length;
+    }
+    block.options.forEach(function (o) {
+      var id = key + "-" + o.k;
+      var inp = el("input", {type: "radio", name: key, id: id, value: o.k, disabled: locked});
+      if (S[key] === o.k) inp.checked = true;
+      inp.addEventListener("change", function () {
+        S[key] = o.k;
+        clearManual(block.options.map(function (x) { return x.date; }).concat(key === "ny" ? [NYD] : []));   // the moved order shows in the numbers; they can still edit it
+        saveDraft(); refreshGrid(); showLeft();
+        if (o.date && o.k !== "open") flash("We added that order to " + DAY[o.date].label + ". Check the numbers below.");
+        else flash("");
+        card.classList.remove("attn");
+      });
+      opts.appendChild(el("label", {class: "opt" + (locked ? " locked" : ""), for: id}, [inp, el("span", {class: "dot"}), el("span", {}, [el("span", {class: "t", text: o.label})])]));
+    });
+    card.appendChild(opts); card.appendChild(note);
+    if (locked) card.appendChild(el("p", {class: "note", text: "This can no longer be changed here. Call " + phone() + "."}));
+    showLeft();
+    return card;
+  }
+
+  function closedCard(n) {
+    var card = el("section", {class: "card", id: "card-closed"}, [stepHead(n, "Closed any other day?"),
+      el("p", {class: "sub", text: "Tap any delivery day you'll be closed. We won't deliver that day."})]);
+    var chips = el("div", {class: "chips"});
+    P.days.forEach(function (x) {
+      if (!x.deliver || x.holiday === "closed") return;
+      var b = el("button", {class: "chip", type: "button", "data-day": x.d, "aria-pressed": S.closed[x.d] ? "true" : "false", text: x.label, disabled: !dayOpen(x.d)});
+      b.addEventListener("click", function () {
+        if (S.closed[x.d]) delete S.closed[x.d]; else S.closed[x.d] = true;
+        b.setAttribute("aria-pressed", S.closed[x.d] ? "true" : "false");
+        saveDraft(); refreshGrid();
+      });
+      chips.appendChild(b);
+    });
+    card.appendChild(chips);
+    card.appendChild(el("p", {class: "note", text: "Open all of them? Skip this step."}));
+    return card;
+  }
+
+  var gridHost;
+  function gridCard(n) {
+    var card = el("section", {class: "card", id: "card-grid"}, [stepHead(n, "Your numbers"),
+      el("p", {class: "sub", text: P.items.length ? "This is what we have you down for. Change any number. Leave the rest alone."
+        : "You order as you go, so nothing is filled in. Add what you want for each day."})]);
+    var tabs = el("div", {class: "weektabs", role: "tablist"});
+    [[1, "Christmas week", "12/20 – 12/26"], [2, "New Year's week", "12/27 – 1/2"]].forEach(function (w) {
+      var b = el("button", {type: "button", role: "tab", "data-week": String(w[0]), "aria-selected": week === w[0] ? "true" : "false"}, [w[1], el("small", {text: w[2]})]);
+      b.addEventListener("click", function () {
+        week = w[0];
+        Array.prototype.forEach.call(tabs.children, function (c) { c.setAttribute("aria-selected", c === b ? "true" : "false"); });
+        refreshGrid();
+      });
+      tabs.appendChild(b);
+    });
+    card.appendChild(tabs);
+    gridHost = el("div", {id: "gridhost"});
+    card.appendChild(gridHost);
+    refreshGrid();
+    return card;
+  }
+  function refreshGrid() {
+    if (!gridHost) return;
+    gridHost.innerHTML = "";
+    var days = P.days.filter(function (x) { return x.week === week && (x.deliver || x.holiday === "closed"); });
+    var open = days.filter(function (x) { return x.deliver && dayOpen(x.d); });
+    if (!days.some(function (x) { return x.deliver; })) { gridHost.appendChild(el("p", {class: "note", text: "No deliveries to you this week."})); return; }
+    gridHost.appendChild(el("p", {class: "note lockline", text: week === 1
+      ? (open.length ? "Christmas week locks " + fmtWhen(P.lock) + "." : "Christmas week is locked. Call " + phone() + " for changes.")
+      : "Each day locks at noon two days before."}));
+    var list = rows();
+    var wrap = el("div", {class: "grid-wrap"}), tb = el("table", {class: "grid items"});
+    var hr = el("tr", {}, [el("th", {class: "item", text: ""})]);
+    days.forEach(function (x) {
+      var p = x.label.split(" ");
+      hr.appendChild(el("th", {class: x.holiday === "closed" ? "xmas" : (S.closed[x.d] ? "off" : "")}, [p[0], el("small", {text: x.holiday === "closed" ? "closed" : p[1]})]));
+    });
+    tb.appendChild(el("thead", {}, [hr]));
+    var body = el("tbody");
+    list.forEach(function (it) {
+      var tr = el("tr", {"data-item": String(it.id)});
+      var v = variant(it.name);
+      tr.appendChild(el("td", {class: "item"}, [shortName(it.name), v ? el("small", {text: v}) : null]));
+      days.forEach(function (x) {
+        var td = el("td");
+        if (x.holiday === "closed" || itemDays(it).indexOf(x.d) < 0) {
+          td.appendChild(el("span", {class: "na", text: x.holiday === "closed" ? "" : "–", title: x.holiday === "closed" ? "No deliveries" : "Not baked this day"}));
+          tr.appendChild(td); return;
+        }
+        var n = val(it, x.d), w = was(it, x.d);
+        var inp = el("input", {class: "qty" + (n !== w ? " changed" : ""), type: "text", inputmode: "decimal", autocomplete: "off", "data-day": x.d,
+          "aria-label": shortName(it.name) + " " + x.label, value: n ? num(n) : "", placeholder: "0", disabled: !dayOpen(x.d) || !!S.closed[x.d]});
+        var wasEl = el("span", {class: "was", text: n !== w ? "was " + num(w) : ""});
+        inp.addEventListener("input", function () {
+          var m = /^(\d{0,3})(\.5?)?/.exec(inp.value.replace(/[^0-9.]/g, ""));
+          var t = m ? m[1] + (m[2] || "") : "";
+          if (t !== inp.value) inp.value = t;
+          var nn = t === "" || t === "." ? 0 : Number(t);
+          if (nn > 500) { nn = 500; inp.value = "500"; }
+          (S.manual[it.id] = S.manual[it.id] || {})[x.d] = nn;
+          if (nn === dflt(it, x.d)) delete S.manual[it.id][x.d];
+          inp.classList.toggle("changed", nn !== w); wasEl.textContent = nn !== w ? "was " + num(w) : "";
+          saveDraft(); setStatus("", false);
+          var c = document.getElementById("card-grid"); if (c) c.classList.remove("attn");
+        });
+        inp.addEventListener("focus", function () { inp.select(); });
+        td.appendChild(inp); td.appendChild(wasEl); tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); wrap.appendChild(tb);
+    if (list.length) gridHost.appendChild(wrap);
+    var left = (P.more || []).filter(function (m) { return S.added.indexOf(m.id) < 0; });
+    if (left.length && open.length) {
+      var sel = el("select", {class: "text", id: "additem", "aria-label": "Add an item"}, [el("option", {value: "", text: "Add an item…"})]);
+      var g = null, grp = null;
+      left.forEach(function (m) {
+        if (m.g !== g || !grp) { g = m.g; grp = el("optgroup", {label: g || "Other"}); sel.appendChild(grp); }
+        grp.appendChild(el("option", {value: String(m.id), text: m.name.replace(" [", " (").replace("]", ")")}));
+      });
+      sel.addEventListener("change", function () { if (!sel.value) return; S.added.push(Number(sel.value)); saveDraft(); refreshGrid(); });
+      gridHost.appendChild(el("div", {class: "addday"}, [sel]));
+    }
+    if (P.min_cart) gridHost.appendChild(el("p", {class: "note", text: "Each delivery has a $" + P.min_cart + " minimum. To skip a day, tap it in the step above."}));
+  }
+
+  function nameCard(n) {
+    var card = el("section", {class: "card", id: "card-name"}, [stepHead(n, "Who's answering?")]);
+    var name = el("input", {class: "text", id: "name", type: "text", autocomplete: "name", maxlength: "80", value: S.name || ""});
+    name.addEventListener("input", function () { S.name = name.value; saveDraft(); card.classList.remove("attn"); });
+    var note = el("textarea", {id: "note", maxlength: "1500", placeholder: "Anything else we should know?"});
+    note.value = S.note || "";
+    note.addEventListener("input", function () { S.note = note.value; saveDraft(); });
+    card.appendChild(el("div", {class: "row2"}, [el("div", {}, [el("label", {class: "field", for: "name", text: "Your name"}), name]),
+      el("div", {}, [el("label", {class: "field", for: "note"}, ["Note ", el("span", {class: "opt-tag", text: "(optional)"})]), note])]));
+    return card;
+  }
+
+  var flashTimer;
+  function flash(msg) { setStatus(msg, false); clearTimeout(flashTimer); if (msg) flashTimer = setTimeout(function () { if (statusEl.textContent === msg) setStatus("", false); }, 6000); }
+  function setStatus(msg, err) { statusEl.textContent = msg || ""; statusEl.className = "status" + (err ? " err" : ""); }
+  function attn(id, msg) {
+    var c = document.getElementById(id);
+    if (c) { c.classList.add("attn"); c.scrollIntoView({behavior: "smooth", block: "center"}); }
+    setStatus(msg, true);
+  }
+
+  // ---------- send ----------
+  function payload() {
+    var q = {};
+    rows().forEach(function (it) { var r = {}; itemDays(it).forEach(function (d) { r[d] = val(it, d); }); q[String(it.id)] = r; });
+    return {t: TOKEN, sid: pendingSid, name: (S.name || "").trim(), note: S.note || "", fri: S.fri, ny: S.ny,
+            closed: Object.keys(S.closed).filter(function (d) { return S.closed[d]; }), qty: q};
+  }
+  var CARD_FOR = {need_friday: "card-fri", need_ny: "card-ny", need_name: "card-name", under_min: "card-grid", closed_day: "card-grid"};
+  function send() {
+    if (sending) return;
+    if (P.friday && !S.fri) return attn("card-fri", "Tell us what to do with your Friday 12/25 order.");
+    if (P.ny && !S.ny) return attn("card-ny", "Tell us whether you're open Friday 1/1.");
+    if (!(S.name || "").trim()) return attn("card-name", "Add your name so we know who answered.");
+    if (!pendingSid) pendingSid = newSid();
+    sending = true; sendBtn.disabled = true; sendBtn.textContent = "Sending…"; setStatus("", false);
+    var body = JSON.stringify(payload()), tries = 0;
+    function fail(msg, code) {
+      sending = false; sendBtn.disabled = false; sendBtn.textContent = "Send to Merzbacher's";
+      if (code && code !== "busy" && code !== "server") pendingSid = null;      // a refused answer is a new press once they fix it
+      if (CARD_FOR[code]) attn(CARD_FOR[code], msg); else setStatus(msg, true);
+    }
+    (function go() {
+      tries++;
+      fetchJSON(API + (NOW_OVERRIDE ? "?now=" + encodeURIComponent(NOW_OVERRIDE) : ""), {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: body}, 45000)
+        .then(function (r) {
+          if (r.ok) { saved = r.saved; savedAt = r.saved_at; receipt = r.receipt; pendingSid = null; dropDraft(); S = fromSaved(saved); done(); return; }
+          if (r.code === "busy" && tries < 3) return setTimeout(go, 1500);
+          fail(r.error || "That didn't go through.", r.code);
+        }, function () {
+          if (tries < 3) return setTimeout(go, 2000 * tries);      // same sid: the server never saves one press twice
+          fail("NOT SENT. We couldn't reach Merzbacher's. Your numbers are still here. Check your connection and press Send again.");
+        });
+    })();
+  }
+  function changesList() {
+    var out = [];
+    P.days.forEach(function (x) {
+      var bits = [];
+      rows().forEach(function (it) {
+        if (itemDays(it).indexOf(x.d) < 0) return;
+        var n = val(it, x.d), w = was(it, x.d);
+        if (n !== w) bits.push(shortName(it.name) + (variant(it.name) ? " (" + variant(it.name) + ")" : "") + ": " + num(w) + " → " + num(n));
+      });
+      if (bits.length) out.push([x.label, bits.join("\n")]);
+    });
+    return out;
+  }
+  function done() {
+    sending = false; bar.hidden = true; app.innerHTML = "";
+    app.appendChild(el("div", {class: "done", id: "done"}, [
+      el("div", {class: "check", "aria-hidden": "true"}, [el("span", {text: "✓"})]),
+      el("h2", {text: "Sent. We have it."}),
+      el("p", {id: "receipt", text: P.name + " · " + savedAt + " · confirmation " + receipt})]));
+    var dl = el("dl");
+    function line(k, v) { dl.appendChild(el("dt", {text: k})); dl.appendChild(el("dd", {text: v})); }
+    if (P.friday) line("Fri 12/25", (opt(P.friday, S.fri) || {}).short || "");
+    if (P.ny) line("Fri 1/1", (opt(P.ny, S.ny) || {}).short || "");
+    var cl = Object.keys(S.closed).sort().map(function (d) { return DAY[d].label; });
+    if (cl.length) line("Closed", cl.join(", "));
+    var ch = changesList();
+    if (!ch.length) line("Numbers", "No changes. Your usual order stands.");
+    ch.forEach(function (c) { line(c[0], c[1]); });
+    if (S.note) line("Note", S.note);
+    app.appendChild(el("section", {class: "card recap", id: "recap"}, [el("h3", {text: "What you sent"}), dl]));
+    app.appendChild(el("p", {class: "note", text: "We enter this into your account. You'll get our usual order confirmation email for each day that changed. Need to change something? Use the same link any time before the deadline."}));
+    app.appendChild(el("p", {class: "next"}, [el("button", {class: "btn ghost", type: "button", id: "again", text: "Change my answer", onclick: function () { render(false); window.scrollTo(0, 0); }})]));
+    window.scrollTo(0, 0);
+    sendBtn.disabled = false; sendBtn.textContent = "Send to Merzbacher's";
+  }
+  function renderClosed() {
+    bar.hidden = true; app.innerHTML = "";
+    app.appendChild(el("div", {class: "hello"}, [el("div", {class: "eyebrow", text: "Christmas & New Year's"}), el("h1", {text: P.name}),
+      el("p", {text: "Holiday ordering on this page has closed. For a change, call or text " + phone() + " and we'll try."})]));
+    if (saved) app.appendChild(el("div", {class: "banner", text: "We have your answer from " + savedAt + "."}));
+  }
+
+  sendBtn.addEventListener("click", send);
+  load();
+})();
+</script>
+</body>
+</html>
