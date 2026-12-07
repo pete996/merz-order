@@ -393,7 +393,8 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
     box.appendChild(el("p", {class: "big", text: "Order by " + fmtWhen(P.lock)}));
     box.appendChild(el("p", {class: "for", text: "for every delivery Sun 12/20 through Sat 12/26"}));
     box.appendChild(el("div", {class: "early"}, [el("b", {class: "h", text: "No deliveries Christmas Day"}),
-      "We're closed Fri 12/25. A Friday order is skipped unless you tell us where to move it.",
+      (P.friday || P.kind === "overview") ? "We're closed Fri 12/25. A Friday order is skipped unless you tell us where to move it."
+        : "We're closed Fri 12/25.",
       el("span", {class: "so", text: "New Year's week runs as usual, Fri 1/1 included. You can change those days here until noon two days before each delivery."})]));
     return box;
   }
@@ -469,7 +470,8 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
   var gridHost;
   function gridCard(n) {
     var card = el("section", {class: "card", id: "card-grid"}, [stepHead(n, "Your numbers"),
-      el("p", {class: "sub", text: P.items.length ? "This is what we have you down for. Change any number. Leave the rest alone."
+      el("p", {class: "sub", text: !P.asgo ? "This is what we have you down for. Change any number. Leave the rest alone."
+        : P.items.length ? "You order as you go, so nothing is filled in. These are the items you've ordered lately. Add what you want for each day."
         : "You order as you go, so nothing is filled in. Add what you want for each day."})]);
     var tabs = el("div", {class: "weektabs", role: "tablist"});
     [[1, "Christmas week", "12/20 – 12/26"], [2, "New Year's week", "12/27 – 1/2"]].forEach(function (w) {
@@ -633,7 +635,7 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
     var cl = Object.keys(S.closed).sort().map(function (d) { return DAY[d].label; });
     if (cl.length) line("Closed", cl.join(", "));
     var ch = changesList();
-    if (!ch.length) line("Numbers", "No changes. Your usual order stands.");
+    if (!ch.length) line("Numbers", P.asgo ? "No numbers added." : "No changes. Your usual order stands.");
     ch.forEach(function (c) { line(c[0], c[1]); });
     if (S.note) line("Note", S.note);
     app.appendChild(el("section", {class: "card recap", id: "recap"}, [el("h3", {text: "What you sent"}), dl]));
