@@ -192,6 +192,10 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
 .pill.no { background: var(--gold-soft); color: #7A4B0E; }
 .done p { color: var(--muted); margin: 4px 0 0; }
 .done .check span { font-size: 34px; line-height: 1; }
+
+/* 12/11: the optional "send these to someone else" box under the name + note */
+.contactrow{margin-top:14px}
+.contactrow textarea{min-height:64px}
 </style>
 </head>
 <body>
@@ -293,11 +297,35 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
 
   function blank() {
     var g = P.greeting || "";
-    return {name: (g && g !== "there" && g.indexOf(" and ") < 0 && g.indexOf(",") < 0) ? g : "", note: "", fri: null, ny: null, closed: {}, manual: {}, added: []};
+    return {name: (g && g !== "there" && g.indexOf(" and ") < 0 && g.indexOf(",") < 0) ? g : "", note: "", contact: "", fri: null, ny: null, closed: {}, manual: {}, added: []};
+  }
+  // The "who should get these emails" box rides inside the note (the back end stores one note), under this marker.
+  var CONTACT_MARK = "[Contact update] ";
+  function splitNote(text) {
+    text = text || "";
+    var i = text.lastIndexOf(CONTACT_MARK);
+    if (i < 0) return {note: text, contact: ""};
+    return {note: text.slice(0, i).replace(/\s+$/, ""), contact: text.slice(i + CONTACT_MARK.length)};
+  }
+  function joinNote() {
+    var n = (S.note || "").trim(), c = (S.contact || "").trim();
+    return c ? (n ? n + "\n\n" : "") + CONTACT_MARK + c : n;
+  }
+  /** What the page shows before anyone types: the order we hold, the Friday choices, the delivery days. If this differs
+   *  between two reads of the same page, the order changed in our system in between. */
+  function shape(p) {
+    function row(it) {
+      var st = it.standing || {};
+      return [it.id, it.fri || 0, Object.keys(st).sort().map(function (d) { return d + "=" + st[d]; }).join(",")];
+    }
+    function blk(b) { return b ? [b.usual, b.options.map(function (o) { return o.k + ":" + o.date; }).join(",")] : null; }
+    return JSON.stringify([(p.items || []).map(row).sort(function (a, b) { return a[0] - b[0]; }), blk(p.friday), blk(p.ny),
+      (p.days || []).map(function (x) { return x.d + (x.deliver ? "y" : "n"); }).join(",")]);
   }
   function fromSaved(a) {
     var st = blank();
-    st.name = a.name || st.name; st.note = a.note || ""; st.fri = a.fri || null; st.ny = a.ny || null;
+    var sn = splitNote(a.note);
+    st.name = a.name || st.name; st.note = sn.note; st.contact = sn.contact; st.fri = a.fri || null; st.ny = a.ny || null;
     (a.closed || []).forEach(function (d) { st.closed[d] = true; });
     (P.more || []).forEach(function (m) { if (a.qty && a.qty[String(m.id)]) st.added.push(m.id); });
     var keep = S; S = st;                                  // dflt() and rows() read S
@@ -558,11 +586,16 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
     var card = el("section", {class: "card", id: "card-name"}, [stepHead(n, "Who's answering?")]);
     var name = el("input", {class: "text", id: "name", type: "text", autocomplete: "name", maxlength: "80", value: S.name || ""});
     name.addEventListener("input", function () { S.name = name.value; saveDraft(); card.classList.remove("attn"); });
-    var note = el("textarea", {id: "note", maxlength: "1500", placeholder: "Anything else we should know?"});
+    var note = el("textarea", {id: "note", maxlength: "1000", placeholder: "Anything else we should know?"});
     note.value = S.note || "";
     note.addEventListener("input", function () { S.note = note.value; saveDraft(); });
     card.appendChild(el("div", {class: "row2"}, [el("div", {}, [el("label", {class: "field", for: "name", text: "Your name"}), name]),
       el("div", {}, [el("label", {class: "field", for: "note"}, ["Note ", el("span", {class: "opt-tag", text: "(optional)"})]), note])]));
+    var contact = el("textarea", {id: "contact", maxlength: "400", rows: "2", placeholder: "Their name, email and phone. Or tell us who to take off the list."});
+    contact.value = S.contact || "";
+    contact.addEventListener("input", function () { S.contact = contact.value; saveDraft(); });
+    card.appendChild(el("div", {class: "contactrow"}, [el("label", {class: "field", for: "contact"},
+      ["Should these emails go to someone else? ", el("span", {class: "opt-tag", text: "(optional)"})]), contact]));
     return card;
   }
 
@@ -579,7 +612,7 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
   function payload() {
     var q = {};
     rows().forEach(function (it) { var r = {}; itemDays(it).forEach(function (d) { r[d] = val(it, d); }); q[String(it.id)] = r; });
-    return {t: TOKEN, sid: pendingSid, name: (S.name || "").trim(), note: S.note || "", fri: S.fri, ny: S.ny,
+    return {t: TOKEN, sid: pendingSid, name: (S.name || "").trim(), note: joinNote(), fri: S.fri, ny: S.ny,
             closed: Object.keys(S.closed).filter(function (d) { return S.closed[d]; }), qty: q};
   }
   var CARD_FOR = {need_friday: "card-fri", need_ny: "card-ny", need_name: "card-name", under_min: "card-grid", closed_day: "card-grid"};
@@ -588,8 +621,44 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
     if (P.friday && !S.fri) return attn("card-fri", "Tell us what to do with your Friday 12/25 order.");
     if (P.ny && !S.ny) return attn("card-ny", "Tell us whether you're open Friday 1/1.");
     if (!(S.name || "").trim()) return attn("card-name", "Add your name so we know who answered.");
-    if (!pendingSid) pendingSid = newSid();
     sending = true; sendBtn.disabled = true; sendBtn.textContent = "Sending…"; setStatus("", false);
+    // Look again before sending: has the order changed in our system, or has someone else at this store answered,
+    // since this page was opened? If so, show the new numbers (what they typed stays) and let them check and press again.
+    var url = API + "?t=" + encodeURIComponent(TOKEN) + (NOW_OVERRIDE ? "&now=" + encodeURIComponent(NOW_OVERRIDE) : "");
+    fetchJSON(url, {method: "GET"}, 20000).then(function (r) {
+      if (!r || !r.ok || !r.page || r.page.kind !== "store") return post();
+      var moved = shape(r.page) !== shape(P), other = (r.saved_at || null) !== (savedAt || null);
+      if (!moved && !other) return post();
+      var mine = S;
+      P = r.page; DAY = {}; P.days.forEach(function (x) { DAY[x.d] = x; });
+      serverNow = new Date(r.now); loadedAt = Date.now();
+      saved = r.saved; savedAt = r.saved_at;
+      S = saved ? fromSaved(saved) : blank();
+      S.name = mine.name || S.name; S.note = mine.note || S.note; S.contact = mine.contact || S.contact;
+      if (mine.fri && opt(P.friday, mine.fri)) S.fri = mine.fri;
+      if (mine.ny && opt(P.ny, mine.ny)) S.ny = mine.ny;
+      for (var d in mine.closed) if (mine.closed[d] && DAY[d] && DAY[d].deliver) S.closed[d] = true;
+      (mine.added || []).forEach(function (id) { if (S.added.indexOf(id) < 0 && (P.more || []).some(function (m) { return m.id === id; })) S.added.push(id); });
+      var known = {}; rows().forEach(function (it) { known[it.id] = it; });
+      for (var id in mine.manual) {
+        if (!known[id]) continue;
+        for (var dd in mine.manual[id]) if (itemDays(known[id]).indexOf(dd) >= 0) (S.manual[id] = S.manual[id] || {})[dd] = mine.manual[id][dd];
+      }
+      saveDraft();
+      sending = false; sendBtn.disabled = false; sendBtn.textContent = "Send to Merzbacher's";
+      render(false);
+      var who = other && saved && saved.name ? saved.name : "Someone at your store";
+      var msg = other ? who + " sent an answer for this store at " + savedAt + ". It is filled in below, with what you typed on top. Check it, then press Send again."
+        : "Your order changed in our system since you opened this page. The numbers below are up to date, and what you typed is still here. Check it, then press Send again.";
+      var first = app.querySelector(".when");
+      var ban = el("div", {class: "banner warn", id: "movedbanner", text: "NOT SENT YET. " + msg});
+      if (first && first.nextSibling) app.insertBefore(ban, first.nextSibling); else app.appendChild(ban);
+      ban.scrollIntoView({behavior: "smooth", block: "center"});
+      setStatus("Not sent yet. Check the numbers, then press Send again.", true);
+    }, function () { post(); });
+  }
+  function post() {
+    if (!pendingSid) pendingSid = newSid();
     var body = JSON.stringify(payload()), tries = 0;
     function fail(msg, code) {
       sending = false; sendBtn.disabled = false; sendBtn.textContent = "Send to Merzbacher's";
@@ -638,6 +707,7 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
     if (!ch.length) line("Numbers", P.asgo ? "No numbers added." : "No changes. Your usual order stands.");
     ch.forEach(function (c) { line(c[0], c[1]); });
     if (S.note) line("Note", S.note);
+    if (S.contact) line("Contact update", S.contact);
     app.appendChild(el("section", {class: "card recap", id: "recap"}, [el("h3", {text: "What you sent"}), dl]));
     app.appendChild(el("p", {class: "note", text: "We enter this into your account. You'll get our usual order confirmation email for each day that changed. Need to change something? Use the same link any time before the deadline."}));
     app.appendChild(el("p", {class: "next"}, [el("button", {class: "btn ghost", type: "button", id: "again", text: "Change my answer", onclick: function () { render(false); window.scrollTo(0, 0); }})]));
