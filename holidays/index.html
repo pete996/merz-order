@@ -341,11 +341,11 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
 
   // ---------- load ----------
   function load() {
-    if (!/^[A-Za-z0-9]{10,32}$/.test(TOKEN)) return fatal("This link isn't complete.", "Open the link from Matt's email again, or just reply to the email.");
+    if (!/^[A-Za-z0-9]{10,32}$/.test(TOKEN)) return fatal("This link isn't complete.", "Open the link from our email again, or just reply to the email.");
     var url = API + "?t=" + encodeURIComponent(TOKEN) + (NOW_OVERRIDE ? "&now=" + encodeURIComponent(NOW_OVERRIDE) : "");
     fetchJSON(url, {method: "GET"}, 25000).then(function (r) {
       if (!r.ok) return fatal(r.code === "bad_link" ? "This link isn't working." : "We couldn't open your page.",
-        r.code === "bad_link" ? "Reply to Matt's email instead, or call " + phone() + "." : "Please try again in a minute.", r.code !== "bad_link");
+        r.code === "bad_link" ? "Reply to our email instead, or call " + phone() + "." : "Please try again in a minute.", r.code !== "bad_link");
       P = r.page; serverNow = new Date(r.now); loadedAt = Date.now();
       renderFoot();
       if (P.kind === "overview") { document.title = "Holiday deliveries · " + P.title; return renderOverview(r.stores); }
@@ -380,7 +380,7 @@ select.text { width: 100%; font: 16px/1.4 var(--body); color: var(--ink); backgr
   }
   function renderFoot() {
     foot.hidden = false; foot.innerHTML = "";
-    foot.appendChild(el("p", {}, ["Questions? Call or text " + ((P.contact && P.contact.name) || "Matt") + " at ",
+    foot.appendChild(el("p", {}, ["Questions? Call or text " + ((P.contact && P.contact.name) || "us") + " at ",
       el("a", {href: "tel:" + phone().replace(/\D/g, ""), text: phone()}), " or email ",
       el("a", {href: "mailto:" + P.contact.email, text: P.contact.email}), "."]));
   }
